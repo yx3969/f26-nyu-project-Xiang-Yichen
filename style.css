@@ -154,13 +154,6 @@ h2 {
   margin-bottom: 24px;
 }
 
-.hint-button{
-  background-color: var(--primary);
-  color: var(--white);
-  padding: 16px 24px;
-  border-radius: 8px;
-}
-
 .finish-button {
   background-color: var(--secondary);
   color: var(--white);
@@ -187,20 +180,68 @@ footer{
 }
 
 .hint-button {
-  background: none;
-  border: none;
-  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  background-color: var(--reminder-background);
+  color: var(--dark-purple);
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+
+  padding: 8px 16px;
+  min-height: 48px;
   cursor: pointer;
+
+  font-family: "Blinker", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.hint-button:hover {
+  background-color: var(--finish-button);
+}
+
+.hint-button.is-active {
+  background-color: var(--dark-purple);
+  color: var(--white);
+}
+
+.hint-button:focus-visible {
+  outline: 2px solid var(--dark-purple);
+  outline-offset: 4px;
 }
 
 #hint-icon {
-  width: 48px;
+  width: 32px;
   height: auto;
   filter: grayscale(100%);
 }
 
 #hint-icon.is-on {
   filter: grayscale(0%);
+}
+
+@media (max-width: 767px) {
+  header {
+    gap: 8px;
+  }
+
+  header h1 {
+    font-size: 20px;
+    min-width: 0;
+  }
+
+  .hint-button {
+    padding: 8px;
+    gap: 4px;
+  }
+
+  #hint-icon {
+    width: 24px;
+  }
 }
 
 .is-complete {

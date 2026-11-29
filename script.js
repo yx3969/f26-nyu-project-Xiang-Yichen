@@ -13,6 +13,7 @@ let reflectionDraft = "";
 const hintButton = document.getElementById("hint-button");
 const hintMessage = document.getElementById("hint-message");
 const hintIcon = document.getElementById("hint-icon");
+const hintLabel = document.getElementById("hint-label");
 const progressMessage = document.getElementById("progress-message");
 
 hintButton.addEventListener("click", () => {
@@ -73,14 +74,23 @@ function render() {
 
   // Update hint from state
   if (hintIsOpen) {
-      hintMessage.classList.remove("is-hidden");
-      hintIcon.classList.add("is-on");
-      hintButton.setAttribute("aria-label", "Hide hint");
-    } else {
-      hintMessage.classList.add("is-hidden");
-      hintIcon.classList.remove("is-on");
-      hintButton.setAttribute("aria-label", "Show hint");
-    }
+    hintMessage.classList.remove("is-hidden");
+    hintIcon.classList.add("is-on");
+    hintButton.setAttribute("aria-label", "Hide hint");
+
+    hintLabel.textContent = "Hide Hint";
+    hintButton.classList.add("is-active");
+    hintButton.setAttribute("aria-expanded", "true");
+
+  } else {
+    hintMessage.classList.add("is-hidden");
+    hintIcon.classList.remove("is-on");
+    hintButton.setAttribute("aria-label", "Show hint");
+
+    hintLabel.textContent = "Show Hint";
+    hintButton.classList.remove("is-active");
+    hintButton.setAttribute("aria-expanded", "false");
+  }
   
   // Loop through data and create elements
   reflectionSteps.forEach(function(step) {
