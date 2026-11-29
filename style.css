@@ -298,9 +298,53 @@ footer{
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 16px;
+}
+
+#steps-container .step-header h3 {
+  margin-bottom: 0;
 }
 
 .reflection-label {
   color: var(--dark-purple);
   font-weight: 600;
+}
+
+/* Reflection step completion button */
+.complete-button {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--white);
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.complete-button.is-checked {
+  background-color: var(--dark-purple);
+  border-color: var(--dark-purple);
+  color: var(--white);
+}
+
+.complete-button:hover {
+  border-color: var(--dark-purple);
+}
+
+.complete-button.is-checked:hover {
+  background-color: var(--dark-purple);
+  opacity: 0.85;
+}
+
+.complete-button:focus-visible {
+  outline: 2px solid var(--dark-purple);
+  outline-offset: 4px;
 }

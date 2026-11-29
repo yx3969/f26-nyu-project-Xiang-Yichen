@@ -111,16 +111,24 @@ function render() {
     const question = document.createElement("p");
     const answer = document.createElement("p");
     const completeButton = document.createElement("button");
+    completeButton.classList.add("complete-button");
 
     const stepHeader = document.createElement("div");
     stepHeader.classList.add("step-header");
 
-    completeButton.textContent = "Mark Complete";
+    completeButton.textContent = "";
+    completeButton.setAttribute("aria-label", step.step + " complete");
+    completeButton.setAttribute("aria-pressed", "false");
+    completeButton.title = "Mark Complete";
 
     if (completedSteps.includes(step.step)) {
       stepCard.classList.add("is-complete");
-      completeButton.textContent = "Completed ✓";
-      //completeButton.disabled = true;
+
+      completeButton.textContent = "✓";
+      completeButton.classList.add("is-checked");
+      completeButton.setAttribute("aria-pressed", "true");
+      completeButton.title = "Undo Completion";
+
       completedCount = completedCount + 1;
     }
 
