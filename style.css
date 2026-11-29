@@ -128,12 +128,7 @@ h1,h2,h3 {
   border-radius: 16px;
 }
 
-#steps-container article p:last-child {
-  background-color: var(--reminder-background);
-  padding: 16px;
-  margin-top: 16px;
-  border-radius: 8px;
-}
+
 
 h2 {
   margin-top: 32px;
@@ -202,6 +197,11 @@ h2 {
 .reflection-answer {
   background-color: var(--reminder-background);
   padding: 16px;
+  margin-top: 16px;
+  border-radius: 8px;
+
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
 }
 
 footer{
@@ -306,8 +306,23 @@ footer{
 }
 
 .reflection-label {
+  display: block;
   color: var(--dark-purple);
+  font-size: 16px;
   font-weight: 600;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+#reflection-input:focus {
+  outline: 2px solid var(--dark-purple);
+  outline-offset: 2px;
+}
+
+.save-button:focus-visible,
+.edit-button:focus-visible {
+  outline: 2px solid var(--dark-purple);
+  outline-offset: 4px;
 }
 
 /* Reflection step completion button */
@@ -379,4 +394,49 @@ footer{
   border-radius: 8px;
 
   transition: width 0.3s ease;
+}
+
+/* Save and Edit Response buttons */
+.save-button,
+.edit-button {
+  display: block;
+  margin-top: 16px;
+  margin-left: auto;
+
+  padding: 8px 16px;
+  min-height: 40px;
+  border-radius: 8px;
+
+  font-family: "Blinker", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.save-button {
+  background-color: var(--dark-purple);
+  color: var(--white);
+  border: 2px solid var(--dark-purple);
+}
+
+.save-button:hover {
+  opacity: 0.85;
+}
+
+.edit-button {
+  background-color: var(--white);
+  color: var(--dark-purple);
+  border: 2px solid var(--dark-purple);
+}
+
+.edit-button:hover {
+  background-color: var(--reminder-background);
+}
+
+#steps-container .reflection-message {
+  color: #B42318;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 8px;
 }

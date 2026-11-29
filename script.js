@@ -171,6 +171,7 @@ function render() {
 
         const editButton = document.createElement("button");
         editButton.textContent = "Edit Response";
+        editButton.classList.add("edit-button");
 
         editButton.addEventListener("click", () => {
           reflectionDraft = userReflection;
@@ -202,6 +203,7 @@ function render() {
 
         submitButton.type = "submit";
         submitButton.textContent = "Save Response";
+        submitButton.classList.add("save-button");
 
         //message.textContent = reflectionMessage;
         //message.classList.add("reflection-message");
