@@ -6,7 +6,78 @@
 
 ## Project Log
 
-### Week 11 — November 23, 2026
+### Week 11 — November 23 - 29, 2026
+
+**Main user story:** As a college student, I want to know whether I really understand an AI-generated answer, so that I can learn from it instead of simply relying on it.
+
+**Live page:** https://github.com/yx3969/f26-nyu-project-Xiang-Yichen
+
+**Punch list results**
+**Must-ship items finished:** 
+
+- Improved the visibility of the Hint button by adding a text label, background color, border, and different visual states.
+
+- Fixed the issue where unsaved reflection text disappeared when users clicked other buttons.
+
+- Improved the Step 5 input validation and response-saving process.
+
+- Allowed users to undo completed steps while keeping the completion status and progress count consistent.
+
+- Added functionality to the Complete My Check button so that users receive appropriate feedback before and after completing the reflection activity.
+
+**Nice-to-have items finished:**
+
+- Replaced the original Mark Complete buttons with visual checkboxes using CSS.
+
+- Added a dynamic progress bar and percentage indicator.
+
+- Improved the visual design of the Step 5 textarea, label, Save Response button, and Edit Response button.
+
+- Allowed users to edit and save their reflections again after submitting them.
+
+**Items I cut, and why:**
+
+- Full Back navigation: Since my current project focuses on the reflection activity rather than a complete AI chat platform, I changed the Back link into a non-clickable placeholder labeled "Coming soon."
+
+**What my user test showed:**
+
+During the user test, the tester completed most of the tasks without difficulty. However, he could not find the Hint button within 30 seconds. This was surprising to me because the function itself worked correctly, but the user could not easily discover it.
+
+Based on this feedback, I added a visible text label, a background color, and a border to the Hint button. I also kept the lightbulb's color change and added different button states to make the interaction clearer.
+
+This test helped me realize that having a working function does not necessarily mean that users know how to find or use it.
+
+**What changed since my Week 4 mockup, and why (if anything):**
+
+The overall layout, color scheme, and purpose of my project remain consistent with my Week 4 mockup. However, I expanded the original three reflection steps into five steps to provide a more complete reflection process.
+
+I also added more interactive features, including a Hint button with different visual states, completion checkboxes, a dynamic progress bar, an editable reflection response, and final completion feedback. These changes make the page more interactive and help users better understand their progress throughout the reflection activity.
+
+**The hardest problem this semester, and how I solved it:**
+
+The hardest problem for me this semester was understanding the difference between patching and rendering. For example, in Week 8, I directly added or removed the CSS class of the Hint message inside the event handler to control its visibility.
+
+When I started using the `render()` function in Week 9, I was confused about which code should be placed inside `render()` and which code should remain inside event handlers.
+
+To solve this problem, I broke the code into smaller parts, tested different interactions, and used AI to help me understand the relationship between state, event handlers, and `render()`. I gradually understood that event handlers should focus on updating state, while `render()` should update the interface based on the current state.
+
+Understanding this structure helped me implement more complex features in later weeks, such as undoing completed steps, editing saved responses, and updating the dynamic progress bar.
+
+**What I'd build next if I had more time:**
+
+If I had more time, I would connect this reflection tool to an actual AI chat platform so that users could reflect on different AI-generated answers instead of only one example.
+
+I would also allow users to write their own responses for every reflection step and save their reflection history. This would allow users to review their previous reflections and better understand how their learning develops over time.
+
+**AI use:**
+
+For the additional content or visual effects added this week, I made a bit more use of AI to assist. Identify where to add or modify code, and explain how different functions and CSS properties work.
+
+I also used AI to help implement the undo completion function, the Edit Response function, the final completion validation, and the dynamic progress bar. AI assisted me with improving the visual styles and accessibility of the Hint button, completion checkboxes, and response buttons.
+
+During this process, I tested the changes and made additional adjustments based on the actual behavior of my webpage. For example, I reduced the size of the completion checkboxes and removed an expanded clickable area after discovering that it caused the wrong step to be marked as complete.
+
+————————————————————————————————————————————————————————————————
 
 **What the audit showed:**
 
@@ -50,7 +121,7 @@ Tester: Shikuan Zhu
 
 **Task 2:** You're not sure why you should think about the answers generated by AI. Find something on the page that can help remind you why you need to complete this task.
   
-  - **Completed?**  With trouble
+  - **Completed?**  With trouble (Now Completed)
   
   - **Where they hesitated or got stuck:** The prompt button in the upper right corner of the web page is not easy to be noticed, which may cause users to ignore this prompt information. The tester failed to find the corresponding button within 30 seconds. And no corresponding prompt was received.
   
@@ -70,20 +141,23 @@ Tester: Shikuan Zhu
 **PUNCH LIST**
 
 MUST SHIP (aim for 3–5 items; note where each came from: story audit or user test)
-- Confirm that the reflection process can be completed from beginning to end without errors. — story audit
-- Make sure Step 5 user input, empty-input validation, and saved response all work reliably. — story audit
-- Make sure completed-step status and the progress count always agree with each other. — story audit
-- Make sure that the prompt buttons are clearly visible, allowing users to click effectively and enhancing the functionality of the prompts. - user test
+- ✅ Confirm that the reflection process can be completed from beginning to end without errors. — story audit
+- ✅ Make sure Step 5 user input, empty-input validation, and saved response all work reliably. — story audit
+- ✅ Make sure completed-step status and the progress count always agree with each other. — story audit
+- ✅ Make sure the Hint button is clearly visible and its purpose is easy to understand. — User test
+- ✅ Fix the issue where unsaved reflection text disappears when other buttons are clicked. — Instructor feedback
+- ✅ Make the Complete My Check button functional and provide appropriate completion feedback. — Final page audit
 
 NICE TO HAVE
-- Replace the current “Mark Complete” button with a more visual completion control, such as an unchecked/checked image or icon.
-- Refine the styling of the progress message so it fits the rest of the interface more naturally.
-- Continue polishing the Step 5 textarea, label, and Save Response button.
-- Allow users to edit a reflection after it has already been saved.
+- ✅ Replace the current Mark Complete button with a more visual completion control.
+- ✅ Refine the styling of the progress message and add a dynamic progress bar.
+- ✅ Continue polishing the Step 5 textarea, label, and Save Response button.
+- ✅ Allow users to edit a reflection after it has already been saved.
+- ✅ Allow users to undo the completion status of a reflection step.
+- ✅ Remove unnecessary spaces at the beginning and end of a saved reflection using trim().
 
 CUT (item, then why)
-- N/A
-- N/A
+- Full Back navigation — I decided not to build a complete AI chat platform this semester because the main purpose of this project is to demonstrate the reflection activity. The Back element is now clearly labeled as "Coming soon" and is not clickable.
 
 
 ### Week 10 — November 22, 2026
