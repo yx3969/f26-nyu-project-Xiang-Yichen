@@ -19,6 +19,9 @@ const hintIcon = document.getElementById("hint-icon");
 const hintLabel = document.getElementById("hint-label");
 const progressMessage = document.getElementById("progress-message");
 
+const progressPercentage = document.getElementById("progress-percentage");
+const progressFill = document.getElementById("progress-fill");
+
 const finishButton = document.getElementById("finish-button");
 const finishMessage = document.getElementById("finish-message");
 
@@ -245,6 +248,12 @@ function render() {
   });
 
   progressMessage.textContent = completedCount + " of " + reflectionSteps.length + " complete";
+
+  // Calculate and display the reflection progress percentage.
+  const percentage = (completedCount / reflectionSteps.length) * 100;
+
+  progressPercentage.textContent = percentage + "%";
+  progressFill.style.width = percentage + "%";
 
   // Show feedback when the learner tries to finish.
   if (finishRequested) {
