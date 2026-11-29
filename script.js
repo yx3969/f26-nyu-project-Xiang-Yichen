@@ -8,6 +8,7 @@ let completedSteps = [];
 let userReflection = "";
 
 let reflectionMessage = "";
+let reflectionDraft = "";
 
 const hintButton = document.getElementById("hint-button");
 const hintMessage = document.getElementById("hint-message");
@@ -98,12 +99,18 @@ function render() {
     if (completedSteps.includes(step.step)) {
       stepCard.classList.add("is-complete");
       completeButton.textContent = "Completed ✓";
-      completeButton.disabled = true;
+      //completeButton.disabled = true;
       completedCount = completedCount + 1;
     }
 
+    // Allow users to undo a completed step by removing it from the completedSteps array.
     completeButton.addEventListener("click", () => {
-      completedSteps.push(step.step);
+      if (completedSteps.includes(step.step)) {
+        completedSteps = completedSteps.filter(item => item !== step.step);
+      } else {
+        completedSteps.push(step.step);
+      }
+
       render();
     });
 
@@ -130,6 +137,17 @@ function render() {
 
         stepCard.appendChild(savedReflection);
 
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit Response";
+
+        editButton.addEventListener("click", () => {
+          reflectionDraft = userReflection;
+          userReflection = "";
+        render();
+        });
+
+        stepCard.appendChild(editButton);
+
       } else {
         const reflectionForm = document.createElement("form");
         const reflectionLabel = document.createElement("label");
@@ -144,6 +162,11 @@ function render() {
         reflectionInput.id = "reflection-input";
         reflectionInput.name = "reflection";
         reflectionInput.placeholder = "Type your response here...";
+        reflectionInput.value = reflectionDraft;
+
+        reflectionInput.addEventListener("input", (event) => {
+          reflectionDraft = event.target.value;
+        });
 
         submitButton.type = "submit";
         submitButton.textContent = "Save Response";
