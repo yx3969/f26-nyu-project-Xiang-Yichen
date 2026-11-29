@@ -79,6 +79,16 @@ header h1 {
   text-align: center;
 }
 
+.back-placeholder {
+  color: #707070;
+  font-size: 16px;
+}
+
+.back-placeholder small {
+  display: block;
+  font-size: 12px;
+}
+
 aside{
   background-color: var(--reminder-background);
   
@@ -155,17 +165,38 @@ h2 {
 }
 
 .finish-button {
-  background-color: var(--secondary);
+  background-color: var(--dark-purple);
   color: var(--white);
   padding: 16px 32px;
   border-radius: 8px;
   border: 2px solid var(--white);
+
+  font-family: "Blinker", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .cta {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
   padding-top: 24px;
+}
+
+#finish-message {
+  background-color: var(--white);
+  color: var(--dark-purple);
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#finish-message:empty {
+  display: none;
 }
 
 .reflection-answer {

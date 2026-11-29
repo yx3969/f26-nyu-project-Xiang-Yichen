@@ -23,7 +23,10 @@
 
       <!-- HERO SECTION -->
       <header>
-        <a href="#">Back</a>
+        <span class="back-placeholder">
+          Back
+          <small>Coming soon</small>
+        </span>
         <h1>Check Your Understanding</h1>
         <button id="hint-button" class="hint-button"
           aria-label="Show hint"
@@ -68,8 +71,11 @@
 
         <!-- CTA -->
         <section class="cta">
-          <!--<h2>Complete Your Reflection</h2> -->
-          <button class="finish-button">Complete My Check</button>
+          <button id="finish-button" class="finish-button">
+            Complete My Check
+          </button>
+
+          <p id="finish-message" aria-live="polite"></p>
         </section>
 
       </main>

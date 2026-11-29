@@ -10,14 +10,25 @@ let userReflection = "";
 let reflectionMessage = "";
 let reflectionDraft = "";
 
+// Records whether the learner has requested to finish the activity.
+let finishRequested = false;
+
 const hintButton = document.getElementById("hint-button");
 const hintMessage = document.getElementById("hint-message");
 const hintIcon = document.getElementById("hint-icon");
 const hintLabel = document.getElementById("hint-label");
 const progressMessage = document.getElementById("progress-message");
 
+const finishButton = document.getElementById("finish-button");
+const finishMessage = document.getElementById("finish-message");
+
 hintButton.addEventListener("click", () => {
   hintIsOpen = !hintIsOpen;
+  render();
+});
+
+finishButton.addEventListener("click", () => {
+  finishRequested = true;
   render();
 });
 
@@ -226,6 +237,26 @@ function render() {
   });
 
   progressMessage.textContent = completedCount + " of " + reflectionSteps.length + " complete";
+
+  // Show feedback when the learner tries to finish.
+  if (finishRequested) {
+
+    if (completedCount !== reflectionSteps.length) {
+      finishMessage.textContent =
+        "Please complete all five reflection steps first.";
+
+    } else if (!hasReflection(userReflection)) {
+      finishMessage.textContent =
+        "Please save your reflection in Step 5 before finishing.";
+
+    } else {
+      finishMessage.textContent =
+        "Reflection Complete! Great job checking your own understanding.";
+    }
+
+  } else {
+    finishMessage.textContent = "";
+  }
 
 }
 
