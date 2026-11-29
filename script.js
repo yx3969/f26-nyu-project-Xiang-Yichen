@@ -193,7 +193,7 @@ function render() {
           const submittedReflection = event.target.elements.reflection.value;
 
           if (hasReflection(submittedReflection)) {
-            userReflection = submittedReflection;
+            userReflection = submittedReflection.trim();
             reflectionMessage = "";
           } else {
             reflectionMessage = "Please write a reflection before saving.";
