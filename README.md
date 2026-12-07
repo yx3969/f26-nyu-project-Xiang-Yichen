@@ -2,7 +2,7 @@
 
 **Latest mockups:** [Yichen's Project](https://www.figma.com/design/SNMPC9HrIMjS0UH0I9JDuw/Yichen-Xiang_LandingPage?node-id=0-1&t=PwpFvl7QvtSgscJT-1)
 
-**Live site:** --
+**Live site:** https://yx3969.github.io/f26-nyu-project-Xiang-Yichen/
 
 ## Project Log
 
